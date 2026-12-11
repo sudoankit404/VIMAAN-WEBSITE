@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vimaan — Affordable rides, always on time</title>
+<meta name="description" content="Vimaan: low fares, more riders than customers, 24×7 support.">
+<meta name="theme-color" content="#0f1226">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5b4bff;--c:#12c2e9;--ink:#0f1226;--mut:#5d6280;--bg:#fff;--alt:#f5f6ff;--line:#e4e6f5;--g:linear-gradient(135deg,#5b4bff,#12c2e9);--r:18px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-x:hidden}
+.container{width:min(1140px,92%);margin:auto}a{color:inherit;text-decoration:none}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:.6rem}
+h3{font-size:1.05rem}p{color:var(--mut)}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.7rem 1.2rem;border-radius:999px;border:1.5px solid transparent;font:600 .95rem inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--g);color:#fff;box-shadow:0 8px 22px -8px var(--p)}.btn-primary:hover{transform:translateY(-1px)}
+.btn-outline{border-color:var(--line);background:#fff}.btn-ghost{background:transparent}.btn-light{background:#fff;color:var(--p)}
+.btn-lg{padding:.9rem 1.5rem}.btn-block{width:100%}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.nav{display:flex;align-items:center;gap:1rem;height:64px}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.3rem}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center}
+.nav-links{display:flex;gap:1.3rem;margin-left:auto;font-weight:600;font-size:.92rem;color:var(--mut)}.nav-links a:hover{color:var(--p)}
+.nav-cta{display:flex;gap:.5rem}.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto}
+.hero{position:relative;padding:3rem 0 4rem;background:radial-gradient(60% 50% at 85% 0,#e4e0ff,transparent),radial-gradient(40% 40% at 0 30%,#d6f6ff,transparent)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.pill{display:inline-flex;gap:.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.82rem;font-weight:600;margin-bottom:1rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e33;display:inline-block}
+.lead{font-size:1.1rem;margin:1rem 0 1.5rem;max-width:34rem}.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.stats{display:flex;gap:2rem;list-style:none;padding:0;margin-top:2rem;flex-wrap:wrap}.stats strong{display:block;font-size:1.4rem}.stats span{font-size:.82rem;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;box-shadow:0 20px 50px -25px #5b4bff55}
+.book-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.tag{background:#dcfce7;color:#15803d;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:99px}
+.field{display:flex;align-items:center;gap:.6rem;border:1.5px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin-bottom:.6rem}
+.field input{border:0;outline:0;flex:1;font:inherit;min-width:0;background:none}.field .dot{background:#ef4444;box-shadow:none}.field .dot.g{background:#22c55e}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding:.3rem 0 .8rem;scrollbar-width:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);border-radius:12px;padding:.5rem .8rem;background:#fff;cursor:pointer;font:600 .85rem inherit;font-family:inherit;text-align:center}
+.chip.on{border-color:var(--p);background:#eeecff;color:var(--p)}
+.est{display:flex;justify-content:space-between;align-items:center;background:var(--alt);border-radius:12px;padding:.8rem 1rem;margin-bottom:.8rem}.est strong{font-size:1.5rem}
+.fine{font-size:.78rem;color:var(--mut);margin-top:.5rem}
+.section{padding:4.5rem 0}.alt{background:var(--alt)}.dark{background:var(--ink);color:#fff}.dark p{color:#b9bddb}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p);margin-bottom:.6rem}
+.head{max-width:40rem;margin-bottom:2rem}
+.grid{display:grid;gap:1.1rem}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g2{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.3rem}.tile .ic{font-size:1.8rem;margin-bottom:.4rem}
+.tile.link{cursor:pointer;transition:.2s}.tile.link:hover{transform:translateY(-3px);border-color:var(--p)}
+.price{font-weight:800;font-size:1.2rem;color:var(--p)}
+.calc label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.3rem}.calc{display:grid;gap:1rem}
+select,input[type=range]{width:100%;font:inherit}select{padding:.6rem;border-radius:10px;border:1.5px solid var(--line)}
+.bar{height:10px;background:#e4e6f5;border-radius:9px;overflow:hidden;margin:.3rem 0 .8rem}.bar i{display:block;height:100%;background:var(--g);transition:.3s}.bar i.m{background:#b4b8d6}
+.cmp{display:flex;justify-content:space-between;font-weight:600}
+.save{background:#dcfce7;color:#166534;text-align:center;font-weight:700;padding:.7rem;border-radius:12px}
+.map{width:100%;height:min(520px,70vh);border-radius:var(--r);border:1px solid var(--line);background:#e9ecff;display:grid;place-items:center;text-align:center;color:var(--mut);overflow:hidden;position:relative}
+.maptools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+.steps{padding:0;list-style:none;display:grid;gap:1rem;margin-top:1.2rem}.steps li{display:flex;gap:1rem}.steps b{width:34px;height:34px;flex:none;border-radius:50%;background:var(--g);display:grid;place-items:center}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin-bottom:.7rem}summary{font-weight:700;cursor:pointer}details p{margin-top:.5rem}
+.cta{background:var(--g);color:#fff;text-align:center;padding:4rem 0}.cta p{color:#e8f9ff;margin:.4rem 0 1.4rem}
+footer{background:#0b0d1e;color:#b9bddb;padding:3rem 0 calc(1.5rem + env(safe-area-inset-bottom));font-size:.9rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}footer h4{color:#fff;margin-bottom:.6rem}footer a{display:block;padding:.15rem 0}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:1rem}.modal.open{display:flex}
+.bd{position:absolute;inset:0;background:#0f1226aa}.mc{position:relative;background:#fff;border-radius:22px;padding:1.6rem;width:min(430px,100%);max-height:92vh;overflow:auto}
+.x{position:absolute;right:.8rem;top:.8rem;border:0;background:var(--alt);width:34px;height:34px;border-radius:50%;cursor:pointer}
+.tabs{display:flex;background:var(--alt);border-radius:12px;padding:4px;margin:1rem 0}.tabs button{flex:1;border:0;background:none;padding:.55rem;border-radius:9px;font:600 .88rem inherit;font-family:inherit;cursor:pointer}.tabs button.on{background:#fff;box-shadow:0 2px 8px #0002;color:var(--p)}
+.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem;font:inherit;margin-bottom:.7rem}.in:focus{outline:0;border-color:var(--p)}
+.phone{display:flex;gap:.5rem}.phone span{padding:.8rem;background:var(--alt);border-radius:12px;font-weight:600}
+.err{color:#dc2626;font-size:.85rem;min-height:1.2em;margin-bottom:.4rem}
+.app{background:var(--g);color:#fff;border-radius:var(--r);padding:1.2rem 1.4rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.5rem}.app p{color:#e8f9ff}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem}.tbl th,.tbl td{text-align:left;padding:.6rem;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:.8rem 1.2rem;border-radius:14px;z-index:90;max-width:92%;display:none}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 10px 25px -8px var(--p)}
+.chat{position:fixed;right:1rem;bottom:calc(5rem + env(safe-area-inset-bottom));width:min(360px,calc(100% - 2rem));height:min(460px,65vh);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 25px 60px -20px #0005;z-index:40;display:none;flex-direction:column;overflow:hidden}.chat.open{display:flex}
+.ch{background:var(--g);color:#fff;padding:.9rem 1rem;font-weight:700}.cb{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.m{max-width:85%;padding:.5rem .8rem;border-radius:14px;font-size:.9rem}.m.b{background:var(--alt);align-self:flex-start}.m.u{background:var(--p);color:#fff;align-self:flex-end}
+.cf{display:flex;gap:.4rem;padding:.6rem;border-top:1px solid var(--line)}.cf input{flex:1;border:1.5px solid var(--line);border-radius:99px;padding:.5rem .9rem;font:inherit;min-width:0}
+.hide{display:none!important}
+.fab,.chat{z-index:60}
+.mc.wide{width:min(760px,100%)}.mc h2{padding-right:2.5rem}
+.tile.locked{opacity:.6;background:var(--alt)}.tile.locked:hover{transform:none;border-color:var(--line)}
+.tile .ok{color:#15803d;font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:1rem 0}.sum div{background:var(--alt);border-radius:14px;padding:.8rem 1rem}.sum b{display:block;font-size:1.25rem;color:var(--ink)}.sum span{font-size:.78rem;color:var(--mut)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 .7rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:.12rem .55rem;border-radius:99px;background:#eeecff;color:var(--p);vertical-align:middle}.badge.ok{background:#dcfce7;color:#15803d}.badge.warn{background:#fef3c7;color:#b45309}.badge.bad{background:#fee2e2;color:#b91c1c}
+.dgrid{display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;font-size:.85rem;margin-top:.8rem}.dgrid dt{color:var(--mut)}.dgrid dd{margin:0;word-break:break-word}
+.li{display:flex;justify-content:space-between;gap:.8rem;align-items:center;border-bottom:1px solid var(--line);padding:.7rem 0;font-size:.9rem}
+h4.sub{margin:1.3rem 0 .5rem;font-size:1rem}.lb{display:block;font-size:.82rem;font-weight:600;color:var(--mut);margin-bottom:.25rem}
+.mc details{padding:.8rem 1rem;font-size:.9rem}.mc .tabs{margin:.6rem 0 1rem}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr}}
+@media(max-width:900px){.hero-grid,.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.g5{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}
+.burger{display:block;margin-left:auto}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:1rem 4%;border-bottom:1px solid var(--line);margin:0}.nav-links.open{display:flex}.nav-cta .hl{display:none}.section{padding:3rem 0}}
+@media(max-width:560px){.g3,.g5{grid-template-columns:1fr}.g5{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr}.stats{gap:1.2rem}.hero{padding-top:1.5rem}}
+</style></head><body>
+<header><div class="container nav">
+<a class="logo" href="#" onclick="show('home')"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11.5 21 3l-6 18-3.2-7.8z" fill="#fff"/></svg></span>vimaan</a>
+<nav class="nav-links" id="nav"><a href="#rides">Rides</a><a href="#map">Live map</a><a href="#pricing">Pricing</a><a href="#ontime">On-time promise</a><a href="#drive">Drive with us</a><a href="#faq">FAQ</a></nav>
+<div class="nav-cta" id="navCta"><button class="btn btn-ghost hl" onclick="chat(1)">Support</button><button class="btn btn-primary" onclick="openAuth('customer','login')">Login / Sign up</button></div>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<!-- ============ HOME ============ -->
+<main id="home">
+<section class="hero"><div class="container hero-grid">
+<div><span class="pill"><i class="dot"></i> More riders online than customers — right now</span>
+<h1>Ride <span class="grad">smarter</span>.<br>Pay less.<br>Arrive on time.</h1>
+<p class="lead">Vimaan keeps more riders on the road than customers waiting, so a ride is always minutes away — at fares that never surge.</p>
+<div class="hero-actions"><a class="btn btn-primary btn-lg" href="#book">Book a ride</a><a class="btn btn-outline btn-lg" href="#pricing">See how cheap it is</a></div>
+<ul class="stats"><li><strong>₹0</strong><span>surge pricing, ever</span></li><li><strong>Up to 30%</strong><span>lower fares</span></li><li><strong>&lt; 5 min</strong><span>typical pickup</span></li></ul></div>
+<form class="card" id="book" autocomplete="off">
+<div class="book-head"><h2 style="margin:0;font-size:1.4rem">Where to?</h2><span class="tag">No surge</span></div>
+<div class="field"><i class="dot g"></i><input id="pickup" list="places" placeholder="Pickup location" value="Connaught Place" aria-label="Pickup"></div>
+<div class="field"><i class="dot"></i><input id="drop" list="places" placeholder="Where are you going?" value="IGI Airport T3" aria-label="Drop"></div>
+<datalist id="places"></datalist>
+<div class="chips" id="chips" role="radiogroup"></div>
+<div class="est"><div><span class="fine">Estimated fare</span><br><strong id="estFare">₹—</strong></div><span class="fine" id="estMeta" style="text-align:right"></span></div>
+<button class="btn btn-primary btn-block btn-lg" type="submit">Book ride now</button>
+<p class="fine">Fixed fare shown upfront. Distances are approximate straight-line×1.3.</p></form>
+</div></section>
+
+<section class="section" id="map"><div class="container">
+<div class="head"><span class="eyebrow">Live GPS map</span><h2>Find riders around you.</h2><p>Powered by Mappls (MapmyIndia). Tap “Locate me” to centre the map on your live GPS position.</p></div>
+<div class="map" id="map1"></div>
+<div class="maptools"><button class="btn btn-primary" onclick="locate('map1')">📍 Locate me</button><span class="fine" id="gpsInfo1">GPS not started</span></div>
+</div></section>
+
+<section class="section alt" id="rides"><div class="container"><div class="head"><span class="eyebrow">Choose your ride</span><h2>One app. Five ways to get there.</h2><p>Every option is priced below the usual market rate.</p></div><div class="grid g5" id="rideGrid"></div></div></section>
+
+<section class="section" id="features"><div class="container"><div class="head"><span class="eyebrow">Why Vimaan</span><h2>Built around what riders and customers actually want.</h2></div>
+<div class="grid g3">
+<div class="tile"><div class="ic">💸</div><h3>Lower prices, always</h3><p>Low base fares and zero surge. What you see is what you pay.</p></div>
+<div class="tile"><div class="ic">🛵</div><h3>More riders than customers</h3><p>Smart supply balancing keeps riders available at every hour.</p></div>
+<div class="tile"><div class="ic">⏱️</div><h3>On time, or credit back</h3><p>5+ minutes later than the quoted ETA? Credit lands in your wallet.</p></div>
+<div class="tile"><div class="ic">🤖</div><h3>24×7 AI support</h3><p>Instant help for rides, payments, delays and refunds.</p></div>
+<div class="tile"><div class="ic">🛡️</div><h3>Safety built in</h3><p>Verified riders, trip sharing, SOS and ride OTP on every trip.</p></div>
+<div class="tile"><div class="ic">🧾</div><h3>Transparent fares</h3><p>Base + distance + time. Nothing hidden.</p></div></div></div></section>
+
+<section class="section alt" id="pricing"><div class="container grid g2"><div><span class="eyebrow">Pricing</span><h2>See the difference in your pocket.</h2><p>Pick a ride type and distance. We compare Vimaan's fixed fare with a typical peak-time market fare.</p></div>
+<div class="card calc"><div><label for="rs">Ride type</label><select id="rs"></select></div><div><label for="km">Distance <b id="kmv">8 km</b></label><input type="range" id="km" min="1" max="40" value="8"></div>
+<div><div class="cmp"><span>Typical peak fare</span><b id="tf"></b></div><div class="bar"><i class="m" id="bt"></i></div><div class="cmp"><span>Vimaan fare</span><b id="vf"></b></div><div class="bar"><i id="bv"></i></div></div>
+<div class="save" id="sv"></div><p class="fine">Illustrative: typical peak fare modelled at ~1.4× Vimaan's fare.</p></div></div></section>
+
+<section class="section dark" id="ontime"><div class="container"><span class="eyebrow" style="color:#7fe3ff">On-time promise</span><h2>A ride exactly when you need it.</h2><p>Nearest rider matched in seconds, ETA tracked live, backed by a guarantee.</p>
+<ol class="steps"><li><b>1</b><div><h3>Instant match</h3><p>Nearest rider assigned in seconds.</p></div></li><li><b>2</b><div><h3>Live ETA tracking</h3><p>Watch your rider approach in real time.</p></div></li><li><b>3</b><div><h3>Late? We pay you back</h3><p>5+ minutes past ETA? ₹50 credit added automatically.</p></div></li></ol></div></section>
+
+<section class="section" id="drive"><div class="container grid g2"><div><span class="eyebrow">For riders</span><h2>Earn more. Keep more.</h2><p>Low flat commission, weekly payouts, steady demand.</p><br>
+<div class="calc"><div><label for="rpd">Rides per day <b id="rpdv">14</b></label><input type="range" id="rpd" min="4" max="30" value="14"></div><div><label for="af">Average fare <b id="afv">₹120</b></label><input type="range" id="af" min="40" max="400" step="5" value="120"></div></div></div>
+<div class="card" style="background:var(--ink);color:#fff"><span class="fine" style="color:#b9bddb">Estimated monthly earnings</span><div class="grad" style="font-size:2.6rem;font-weight:800" id="earn"></div><p style="color:#b9bddb">You keep 92% of every fare. Weekly payouts, free accident cover.</p><br><button class="btn btn-light btn-block" onclick="openAuth('rider','signup')">Become a rider</button><p class="fine" style="color:#b9bddb">Estimate = rides × fare × 26 days × 92%.</p></div></div></section>
+
+<section class="section alt" id="faq"><div class="container" style="max-width:760px"><div class="head"><span class="eyebrow">FAQ</span><h2>Quick answers</h2></div>
+<details><summary>How is Vimaan cheaper?</summary><p>Lean platform, low flat rider commission and no surge pricing.</p></details>
+<details><summary>Will I always find a ride?</summary><p>We keep more riders online than customers in every zone. If none is found, you're not charged.</p></details>
+<details><summary>What if my rider is late?</summary><p>5+ minutes after the ETA adds ₹50 to your wallet.</p></details>
+<details><summary>Which payments are supported?</summary><p>UPI, cards, net banking, Vimaan Wallet and cash.</p></details></div></section>
+
+<section class="cta"><div class="container"><h2>Your next ride is minutes away.</h2><p>Cheaper fares. More riders. On time, every time.</p><a class="btn btn-light btn-lg" href="#book">Book a ride</a></div></section>
+</main>
+
+<!-- ============ DASHBOARD (after login) ============ -->
+<main id="dash" class="hide"><section class="section"><div class="container">
+<div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem"><div><span class="eyebrow" id="dRole"></span><h2 id="dHello" style="margin:0"></h2></div><button class="btn btn-outline" onclick="logout()">Log out</button></div>
+<div id="dUser"><div class="app"><div><h3>Get the full Vimaan experience</h3><p id="appTxt">Download the app to unlock all features.</p></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn btn-light" href="#" onclick="return appLink()">⬇ Google Play</a><a class="btn btn-light" href="#" onclick="return appLink()">⬇ App Store</a></div></div>
+<h3 style="margin-bottom:.8rem" id="svcTitle">Services</h3><div class="grid g3" id="svc"></div></div>
+<div id="dAdmin" class="hide"><div class="grid g3" id="aStats"></div><br><h3>Registered users</h3><div class="scroll card"><table class="tbl"><thead><tr><th>Name</th><th>Mobile</th><th>Role</th><th>Joined</th></tr></thead><tbody id="aRows"></tbody></table></div></div>
+</div></section></main>
+
+<footer><div class="container"><div class="fg"><div><a class="logo" href="#" style="color:#fff"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 11.5 21 3l-6 18-3.2-7.8z" fill="#fff"/></svg></span>vimaan</a><p style="margin-top:.6rem">Affordable rides, always on time.</p></div>
+<div><h4>Company</h4><a href="#features">About</a><a href="#drive">Drive with us</a><a href="#faq">FAQ</a></div><div><h4>Rides</h4><a href="#rides">Bike</a><a href="#rides">Auto</a><a href="#rides">Mini &amp; Sedan</a></div>
+<div><h4>Access</h4><a href="#" onclick="openAuth('customer','login');return false">Customer</a><a href="#" onclick="openAuth('rider','login');return false">Rider</a><a href="#" onclick="openAuth('admin','login');return false">Admin</a></div></div>© 2026 Vimaan. All rights reserved.</div></footer>
+
+<!-- AUTH MODAL -->
+<div class="modal" id="auth"><div class="bd" onclick="closeAuth()"></div><div class="mc" role="dialog" aria-modal="true"><button class="x" onclick="closeAuth()" aria-label="Close">✕</button>
+<h2 id="aTitle" style="font-size:1.5rem">Welcome to Vimaan</h2>
+<div class="tabs" id="roleTabs"><button data-r="customer">Customer</button><button data-r="rider">Rider</button><button data-r="admin">Admin</button></div>
+<div class="tabs" id="modeTabs"><button data-m="login">Login</button><button data-m="signup">Sign up</button></div>
+<div id="s1"><input class="in" id="fname" placeholder="Full name" autocomplete="name">
+<div class="phone"><span>+91</span><input class="in" id="mob" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national"></div>
+<input class="in hide" id="pw" type="password" placeholder="Admin password" autocomplete="current-password">
+<div class="err" id="err"></div><button class="btn btn-primary btn-block btn-lg" id="goBtn" onclick="step1()">Send OTP</button></div>
+<div id="s2" class="hide"><p>Enter the 6-digit OTP sent to <b id="sentTo"></b></p><br><input class="in" id="otp" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" style="letter-spacing:.4em;text-align:center;font-size:1.3rem">
+<div class="err" id="err2"></div><button class="btn btn-primary btn-block btn-lg" onclick="step2()">Verify &amp; continue</button><button class="btn btn-ghost btn-block" onclick="step(1)">Change number</button></div>
+</div></div>
+
+<!-- FEATURE PANEL -->
+<div class="modal" id="panel"><div class="bd" onclick="closePanel()"></div><div class="mc wide" role="dialog" aria-modal="true"><button class="x" onclick="closePanel()" aria-label="Close">✕</button><h2 id="pTitle" style="font-size:1.5rem"></h2><div id="pBody"></div></div></div>
+
+<!-- SUPPORT CHAT -->
+<button class="fab" onclick="chat()" aria-label="Support chat">💬</button>
+<section class="chat" id="chat"><div class="ch">✦ Vimaan AI · 24×7</div><div class="cb" id="cb"><div class="m b">Hi! Ask about rides, payments, delays or refunds.</div></div>
+<form class="cf" id="cf"><input id="ci" placeholder="Type a message…" maxlength="300"><button class="btn btn-primary" style="padding:.5rem 1rem">Send</button></form></section>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= CONFIG — edit these ================= */
+const CONFIG={
+  MAPPLS_KEY:"e2e516be0987dc72987b59b2c6600290",                 // ← paste your Mappls (MapmyIndia) Web SDK key here
+  APP_URL:"#",                   // ← your Play Store / App Store link
+  DEMO_OTP:true,                 // true = OTP shown on screen (prototype). Set false once sendOtp() is wired to a real SMS service.
+  DEMO_DATA:true,                // true = sample rider trips + auto-verified documents (prototype). Set false when your backend is connected.
+  DEMO_PAYMENTS:true,            // true = payments/payouts are simulated. Wire payGateway() / payoutGateway() to a real provider, then set false.
+  LIMITS:{min:10,max:10000,cash:2000,payout:100}, // wallet top-up min/max, cash top-up max, rider payout minimum (₹) — adjust to your policy
+  ADMIN:{mobile:"9999999999",password:"admin@123"} // demo only — replace with server-side auth
+};
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+function toast(t,ms=5000){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms)}
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+$("#burger").onclick=()=>$("#nav").classList.toggle("open");$$("#nav a").forEach(a=>a.onclick=()=>$("#nav").classList.remove("open"));
+/* ================= data ================= */
+const RIDES=[{n:"Bike",i:"🏍️",b:20,k:6},{n:"Auto",i:"🛺",b:30,k:9},{n:"Mini",i:"🚗",b:40,k:11},{n:"Sedan",i:"🚙",b:50,k:13},{n:"XL",i:"🚐",b:70,k:16}]; // sample rates — replace with your real tariff
+const PLACES={"Connaught Place":[28.6315,77.2167],"IGI Airport T3":[28.5562,77.1000],"India Gate":[28.6129,77.2295],"New Delhi Railway Station":[28.6428,77.2197],"Hauz Khas":[28.5494,77.2001],"Saket":[28.5245,77.2066],"Noida Sector 18":[28.5707,77.3219],"Gurugram Cyber Hub":[28.4950,77.0890]};
+$("#places").innerHTML=Object.keys(PLACES).map(p=>`<option value="${p}">`).join("");
+let ride=2;
+$("#chips").innerHTML=RIDES.map((r,i)=>`<button type="button" class="chip" data-i="${i}" role="radio">${r.i}<br>${r.n}</button>`).join("");
+$("#rideGrid").innerHTML=RIDES.map((r,i)=>`<div class="tile link" onclick="pick(${i})"><div class="ic">${r.i}</div><h3>${r.n}</h3><p>Base ${inr(r.b)} + ${inr(r.k)}/km</p><div class="price">from ${inr(r.b+r.k*3)}</div></div>`).join("");
+$("#rs").innerHTML=RIDES.map((r,i)=>`<option value="${i}">${r.i} ${r.n}</option>`).join("");
+const fare=(i,km)=>RIDES[i].b+RIDES[i].k*km;
+function dist(a,b){const p=PLACES[a],q=PLACES[b];if(!p||!q||a===b)return null;const R=6371,t=x=>x*Math.PI/180,dl=t(q[0]-p[0]),dg=t(q[1]-p[1]);const h=Math.sin(dl/2)**2+Math.cos(t(p[0]))*Math.cos(t(q[0]))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))*1.3}
+function est(){$$(".chip").forEach(c=>{c.classList.toggle("on",+c.dataset.i===ride);c.setAttribute("aria-checked",+c.dataset.i===ride)});
+ const d=dist($("#pickup").value.trim(),$("#drop").value.trim());
+ if(d==null){$("#estFare").textContent="₹—";$("#estMeta").textContent="Pick two places from the list";return}
+ $("#estFare").textContent=inr(fare(ride,d));$("#estMeta").innerHTML=`${d.toFixed(1)} km · saves ~${inr(fare(ride,d)*.4)}`}
+function pick(i){ride=i;est();$("#book").scrollIntoView({behavior:"smooth"})}
+$("#chips").onclick=e=>{const c=e.target.closest(".chip");if(c){ride=+c.dataset.i;est()}};
+["#pickup","#drop"].forEach(s=>$(s).oninput=est);est();
+$("#book").onsubmit=e=>{e.preventDefault();if(!session())return openAuth("customer","login");toast("Booking is available in the Vimaan app — please download it to book.");}
+function price(){const i=+$("#rs").value,km=+$("#km").value,v=fare(i,km),t=v*1.4;$("#kmv").textContent=km+" km";$("#tf").textContent=inr(t);$("#vf").textContent=inr(v);$("#bt").style.width="100%";$("#bv").style.width=(v/t*100)+"%";$("#sv").textContent="You save "+inr(t-v)}
+["#rs","#km"].forEach(s=>$(s).oninput=price);price();
+function earn(){const r=+$("#rpd").value,a=+$("#af").value;$("#rpdv").textContent=r;$("#afv").textContent=inr(a);$("#earn").textContent=inr(r*a*26*.92)}
+["#rpd","#af"].forEach(s=>$(s).oninput=earn);earn();
+/* ================= Mappls map + accurate GPS ================= */
+const maps={};let sdk=null;
+function loadSdk(){if(sdk)return sdk;return sdk=new Promise((ok,no)=>{if(!CONFIG.MAPPLS_KEY)return no("nokey");const s=document.createElement("script");s.src=`https://apis.mappls.com/advancedmaps/api/${CONFIG.MAPPLS_KEY}/map_sdk?layer=vector&v=3.0`;s.async=true;s.onload=()=>ok();s.onerror=()=>no("load");document.head.appendChild(s)})}
+function mapNote(id,t){$("#"+id).innerHTML=`<div style="padding:1.5rem;max-width:30rem"><div style="font-size:2rem">🗺️</div><p>${t}</p></div>`}
+async function initMap(id){if(maps[id])return maps[id];
+ try{await loadSdk();$("#"+id).innerHTML="";maps[id]={m:new mappls.Map(id,{center:[28.6139,77.2090],zoom:12,zoomControl:true,location:false})};return maps[id]}
+ catch(e){mapNote(id,e==="nokey"?"Add your Mappls key in <code>CONFIG.MAPPLS_KEY</code> to show the map.":"Could not load the Mappls map. Check your key, domain whitelist and connection.");return null}}
+function locate(id){const info=$("#"+(id==="map1"?"gpsInfo1":"gpsInfo2"));
+ if(!navigator.geolocation){info.textContent="GPS is not supported on this device";return}
+ initMap(id).then(o=>{if(!o)return;info.textContent="Getting GPS fix…";if(o.w!=null)navigator.geolocation.clearWatch(o.w);
+  o.w=navigator.geolocation.watchPosition(p=>{const pos={lat:p.coords.latitude,lng:p.coords.longitude};
+   if(o.mk&&o.mk.setPosition)o.mk.setPosition(pos);else o.mk=new mappls.Marker({map:o.m,position:pos,fitbounds:false});
+   if(!o.c){o.m.setCenter(pos);o.m.setZoom(16);o.c=1}
+   info.textContent=`±${Math.round(p.coords.accuracy)} m accuracy · live`;},
+   er=>info.textContent=er.code===1?"Location permission denied — allow it in browser settings":"Could not get location (use HTTPS & enable GPS)",
+   {enableHighAccuracy:true,maximumAge:0,timeout:20000})})}
+if("IntersectionObserver"in window){new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){initMap("map1");ob.disconnect()}},{rootMargin:"300px"}).observe($("#map1"))}else initMap("map1");
+/* ================= auth (mobile number + OTP) ================= */
+let role="customer",mode="login",pend=null;
+const users=()=>store.get("vm_users",[]),session=()=>store.get("vm_session",null);
+/* Replace these two with your SMS-OTP backend (Firebase Phone Auth, MSG91, Twilio Verify, …) */
+async function sendOtp(mobile){const code=String(Math.floor(100000+Math.random()*900000));pend={mobile,code};if(CONFIG.DEMO_OTP)toast("Demo OTP: "+code,15000);return true}
+async function verifyOtp(mobile,code){return pend&&pend.mobile===mobile&&pend.code===code}
+function openAuth(r,m){role=r||"customer";mode=m||"login";$("#auth").classList.add("open");renderAuth();step(1)}
+function closeAuth(){$("#auth").classList.remove("open")}
+function renderAuth(){if(role==="admin")mode="login";
+ $$("#roleTabs button").forEach(b=>b.classList.toggle("on",b.dataset.r===role));
+ $$("#modeTabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+ $("#modeTabs").classList.toggle("hide",role==="admin");
+ $("#fname").classList.toggle("hide",mode!=="signup");$("#pw").classList.toggle("hide",role!=="admin");
+ $("#aTitle").textContent=role==="admin"?"Admin login":(mode==="signup"?"Create your "+role+" account":"Welcome back, "+role);
+ $("#goBtn").textContent=role==="admin"?"Login":"Send OTP";$("#err").textContent=""}
+$("#roleTabs").onclick=e=>{if(e.target.dataset.r){role=e.target.dataset.r;renderAuth();step(1)}};
+$("#modeTabs").onclick=e=>{if(e.target.dataset.m){mode=e.target.dataset.m;renderAuth();step(1)}};
+function step(n){$("#s1").classList.toggle("hide",n!==1);$("#s2").classList.toggle("hide",n!==2);$("#err2").textContent=""}
+async function step1(){const mob=$("#mob").value.trim(),e=$("#err");
+ if(!/^[6-9]\d{9}$/.test(mob))return e.textContent="Enter a valid 10-digit Indian mobile number.";
+ if(role==="admin"){if(mob===CONFIG.ADMIN.mobile&&$("#pw").value===CONFIG.ADMIN.password){return start({name:"Admin",mobile:mob,role:"admin"})}return e.textContent="Invalid admin credentials."}
+ const ex=users().find(u=>u.mobile===mob);
+ if(mode==="signup"){if($("#fname").value.trim().length<2)return e.textContent="Please enter your name.";if(ex)return e.textContent="This number is already registered — please log in."}
+ else if(!ex||ex.role!==role)return e.textContent=ex?`This number is registered as a ${ex.role}.`:"No account found — please sign up first.";
+ await sendOtp(mob);$("#sentTo").textContent="+91 "+mob;$("#otp").value="";step(2)}
+async function step2(){const mob=$("#mob").value.trim();let u=users().find(x=>x.mobile===mob);
+ if(!await verifyOtp(mob,$("#otp").value.trim())){if(u&&u.role===role)recLogin(u,"Failed — wrong OTP",mode==="signup"?"Sign up":"Login");return $("#err2").textContent="Incorrect OTP. Try again."}
+ if(mode==="signup"){u={name:$("#fname").value.trim(),mobile:mob,role,joined:new Date().toISOString().slice(0,10)};store.set("vm_users",[...users(),u])}
+ start(u,recLogin(u,"Success",mode==="signup"?"Account created":"Login"))}
+function start(u,lid){store.set("vm_session",lid?{...u,lid}:u);closeAuth();dashboard();toast("Logged in as "+u.name)}
+function logout(){const s=session();if(s&&s.lid)endLogin(s);closePanel();store.set("vm_session",null);show("home");navUI()}
+function appLink(){if(CONFIG.APP_URL&&CONFIG.APP_URL!=="#")location.href=CONFIG.APP_URL;else toast("App store link coming soon — set CONFIG.APP_URL.");return false}
+/* ================= views ================= */
+function show(v){$("#home").classList.toggle("hide",v!=="home");$("#dash").classList.toggle("hide",v!=="dash");scrollTo(0,0)}
+function navUI(){const s=session();$("#navCta").innerHTML=s?`<button class="btn btn-ghost hl" onclick="chat(1)">Support</button><button class="btn btn-primary" onclick="dashboard()">My ${s.role==="admin"?"admin":"account"}</button>`:`<button class="btn btn-ghost hl" onclick="chat(1)">Support</button><button class="btn btn-primary" onclick="openAuth('customer','login')">Login / Sign up</button>`}
+const SVC={customer:[["🕘","Login history","Every sign-in with full device & session details","logins"],["👛","Vimaan Wallet","Top up with UPI, card, net banking or cash","wallet"],["💬","24×7 support","Chat with Vimaan AI anytime","support"],["🚗","Book a ride","Choose Bike, Auto, Mini, Sedan or XL"],["🧾","Ride history","See past trips and receipts"],["🛡️","Trip safety","Share trip, SOS and ride OTP"],["🏷️","Offers","Weekly pass discounts for commuters"]],
+rider:[["💰","Earnings","View and calculate your entire earnings","earn"],["🏦","Payouts","Withdraw your earnings to UPI or bank","pay"],["📄","Documents","Update and verify licence & vehicle documents","docs"],["💬","Rider support","Chat with support anytime","support"],["🟢","Go online","Start receiving ride requests"],["📈","Demand zones","Where riders are needed right now"]]};
+function dashboard(){const s=session();if(!s)return openAuth();show("dash");navUI();
+ $("#dRole").textContent=s.role+" account";$("#dHello").textContent="Hello, "+s.name+" 👋";
+ const adm=s.role==="admin";$("#dUser").classList.toggle("hide",adm);$("#dAdmin").classList.toggle("hide",!adm);
+ if(adm){const u=users();$("#aStats").innerHTML=[["Customers",u.filter(x=>x.role==="customer").length],["Riders",u.filter(x=>x.role==="rider").length],["Total users",u.length]].map(([a,b])=>`<div class="tile"><p>${a}</p><h2 style="margin:0">${b}</h2></div>`).join("");
+  $("#aRows").innerHTML=u.map(x=>`<tr><td>${esc(x.name)}</td><td>+91 ${esc(x.mobile)}</td><td>${esc(x.role)}</td><td>${x.joined||""}</td></tr>`).join("")||`<tr><td colspan="4">No users yet.</td></tr>`;return}
+ $("#appTxt").textContent=s.role==="rider"?"Earnings, payouts, documents and support work here. Download the Vimaan Rider app to go online and accept rides.":"Login history, wallet top-up and support work here. Download the Vimaan app to book rides and track your rider live.";
+ $("#svcTitle").textContent=s.role==="rider"?"Rider services":"Customer services";
+ $("#svc").innerHTML=SVC[s.role].map(x=>`<div class="tile link${x[3]?"":" locked"}" ${x[3]?`onclick="openFeature('${x[3]}')"`:`onclick="toast('This feature is only available in the Vimaan app — please download it.')"`}><div class="ic">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><p class="fine ${x[3]?"ok":""}">${x[3]?"✓ Available on website &amp; app":"🔒 Only available in the app"}</p></div>`).join("")}
+/* ================= feature panels (unlocked on website) ================= */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fdt=t=>new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const fdd=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const money=n=>"₹"+(+n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=()=>Math.random().toString(36).slice(2,10).toUpperCase();
+const dkey=()=>"vm_d_"+session().mobile;
+function D(){const d=store.get(dkey(),{});d.wallet=d.wallet||{bal:0,tx:[]};d.payouts=d.payouts||[];d.docs=d.docs||{};if(!("trips"in d))d.trips=null;return d}
+const saveD=d=>store.set(dkey(),d);
+const ALLOWED={customer:["logins","wallet","support"],rider:["earn","pay","docs","support"]};
+const PT={logins:"Login history",wallet:"Vimaan Wallet",earn:"Earnings",pay:"Payouts",docs:"Documents"};
+const ui={w:{m:"upi",amt:500},e:{from:"",to:""},c:{r:14,f:120,d:26,b:0},p:{m:"upi"},doc:null};
+let pk=null;
+function openFeature(k){const s=session();if(!s||!(ALLOWED[s.role]||[]).includes(k))return toast("This feature is available in the Vimaan app — please download it.");
+ if(k==="support")return chat(1);pk=k;ui.doc=null;$("#pTitle").textContent=PT[k];$("#panel").classList.add("open");rp();$("#panel .mc").scrollTop=0}
+function closePanel(){$("#panel").classList.remove("open");pk=null}
+function rp(){if(pk)$("#pBody").innerHTML=P[pk]()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePanel();closeAuth()}});
+const tabsHtml=(items,cur,fn)=>`<div class="tabs">${items.map(([k,l])=>`<button class="${cur===k?"on":""}" onclick="${fn}('${k}')">${l}</button>`).join("")}</div>`;
+const supportBtn=`<p class="fine" style="margin-top:1.2rem">Need help? <a href="#" style="color:var(--p);font-weight:700" onclick="chat(1);return false">Chat with 24×7 support</a></p>`;
+
+/* ---------- LOGIN HISTORY (customer) ---------- */
+function env(){const ua=navigator.userAgent;
+ return{os:/iPhone|iPad|iPod/.test(ua)?"iOS":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows":/Mac OS X/.test(ua)?"macOS":/Linux/.test(ua)?"Linux":"Unknown",
+ br:/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/Chrome\//.test(ua)?"Chrome":/Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"Unknown",
+ dev:/iPad|Tablet/.test(ua)?"Tablet":/Mobi|Android|iPhone/.test(ua)?"Mobile":"Desktop",
+ scr:screen.width+" × "+screen.height,lang:navigator.language,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Unknown"),ua}}
+function recLogin(u,status,event){const k="vm_logins_"+u.mobile,id=uid();
+ store.set(k,[{id,ts:Date.now(),status,event,platform:"Website",method:"Mobile number + OTP",...env()},...store.get(k,[])].slice(0,200));return id}
+function endLogin(s){const k="vm_logins_"+s.mobile,L=store.get(k,[]),r=L.find(x=>x.id===s.lid);if(r){r.out=Date.now();store.set(k,L)}}
+function dur(ms){const m=Math.max(1,Math.round(ms/6e4));return m<60?m+" min":Math.floor(m/60)+" h "+(m%60)+" min"}
+function pLogin(){const s=session(),L=store.get("vm_logins_"+s.mobile,[]),ok=L.filter(x=>x.status==="Success"),bad=L.length-ok.length,dv=new Set(L.map(x=>x.dev+x.os+x.br)).size;
+ const row=(a,b)=>`<dt>${a}</dt><dd>${esc(b)}</dd>`;
+ return `<div class="sum"><div><b>${ok.length}</b><span>Successful sign-ins</span></div><div><b>${bad}</b><span>Failed attempts</span></div><div><b>${dv}</b><span>Devices / browsers</span></div><div><b style="font-size:1rem">${ok[0]?fdt(ok[0].ts):"—"}</b><span>Latest sign-in</span></div></div>
+ ${bad?`<p class="fine" style="color:#b91c1c;margin-bottom:.6rem">⚠ ${bad} failed attempt(s) on your account. If this wasn’t you, contact support.</p>`:""}
+ ${L.length?L.map(x=>{const cur=x.id===s.lid,good=x.status==="Success";
+  return `<details><summary>${x.dev==="Desktop"?"💻":"📱"} ${esc(x.event)} · ${fdt(x.ts)} <span class="badge ${good?"ok":"bad"}">${esc(x.status)}</span>${cur?` <span class="badge">This session</span>`:""}</summary>
+  <dl class="dgrid">${row("Event",x.event)}${row("Status",x.status)}${row("Date & time",fdt(x.ts))}${row("Platform",x.platform)}${row("Sign-in method",x.method)}${row("Mobile number","+91 ••••••"+s.mobile.slice(-4))}${row("Device type",x.dev)}${row("Operating system",x.os)}${row("Browser",x.br)}${row("Screen",x.scr)}${row("Language",x.lang)}${row("Time zone",x.tz)}${row("IP address",x.ip||"Not captured (needs server-side logging)")}${row("Session",cur?"Active now":x.out?"Ended · lasted "+dur(x.out-x.ts):good?"Ended (no logout recorded)":"No session created")}${row("Session ID",x.id)}${row("Browser details",x.ua)}</dl></details>`}).join(""):`<p>No sign-ins recorded yet.</p>`}
+ <p class="fine">Shows sign-ins made on this website from this browser. App sign-ins appear here once your backend syncs login logs.</p>${supportBtn}`}
+
+/* ---------- VIMAAN WALLET (customer) ---------- */
+const BANKS=["State Bank of India","HDFC Bank","ICICI Bank","Axis Bank","Kotak Mahindra Bank","Punjab National Bank","Bank of Baroda","Canara Bank","Union Bank of India","IDFC FIRST Bank","Yes Bank","IndusInd Bank"];
+const luhn=n=>/^\d{13,19}$/.test(n)&&[...n].reverse().reduce((s,c,i)=>{let v=+c;if(i%2){v*=2;if(v>9)v-=9}return s+v},0)%10===0;
+/* Replace with your payment gateway (Razorpay, Cashfree, PayU …). Never send raw card data through your own server. */
+async function payGateway(o){await new Promise(r=>setTimeout(r,900));return{ok:true,ref:"VM"+Date.now().toString(36).toUpperCase()}}
+const goLabel=()=>ui.w.m==="cash"?"Generate cash code":"Add "+inr(ui.w.amt||0)+" to wallet";
+function setWm(m){ui.w.m=m;ui.w.amt=+($("#wAmt")?.value)||ui.w.amt;rp()}
+function setAmt(v){$("#wAmt").value=v;wAmtCh()}
+function wAmtCh(){ui.w.amt=+$("#wAmt").value||0;$("#wGo").textContent=goLabel()}
+function pWallet(){const d=D(),w=ui.w,L=CONFIG.LIMITS;
+ const forms={upi:`<label class="lb">UPI ID</label><input class="in" id="wUpi" placeholder="name@bank" autocomplete="off">`,
+ card:`<label class="lb">Name on card</label><input class="in" id="wCh" autocomplete="cc-name"><label class="lb">Card number</label><input class="in" id="wCn" inputmode="numeric" maxlength="23" placeholder="1234 5678 9012 3456" autocomplete="cc-number"><div class="row2"><div><label class="lb">Expiry (MM/YY)</label><input class="in" id="wCe" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp"></div><div><label class="lb">CVV</label><input class="in" id="wCv" type="password" inputmode="numeric" maxlength="4" autocomplete="cc-csc"></div></div><p class="fine" style="margin:0 0 .6rem">Card details are never stored by Vimaan.</p>`,
+ nb:`<label class="lb">Choose your bank</label><select class="in" id="wBank">${BANKS.map(b=>`<option>${b}</option>`).join("")}</select>`,
+ cash:`<p class="fine" style="margin:0 0 .8rem">Generate a top-up code, hand over the cash at a Vimaan collection point, and the amount is credited once it’s confirmed. Up to ${inr(L.cash)} per cash top-up.</p>`}[w.m];
+ const tx=d.wallet.tx;
+ return `<div class="sum"><div><b>${inr(d.wallet.bal)}</b><span>Wallet balance</span></div></div>
+ <h4 class="sub">Add money</h4>
+ <label class="lb">Amount (₹${L.min} – ₹${L.max.toLocaleString("en-IN")})</label><input class="in" id="wAmt" type="number" min="${L.min}" max="${L.max}" step="1" value="${w.amt}" oninput="wAmtCh()">
+ <div class="chips">${[100,500,1000,2000].map(a=>`<button type="button" class="chip" onclick="setAmt(${a})">+${inr(a)}</button>`).join("")}</div>
+ ${tabsHtml([["upi","UPI"],["card","Debit / Credit card"],["nb","Net banking"],["cash","Cash"]],w.m,"setWm")}
+ ${forms}<div class="err" id="wErr"></div>
+ <button class="btn btn-primary btn-block btn-lg" id="wGo" onclick="addMoney()">${goLabel()}</button>
+ ${CONFIG.DEMO_PAYMENTS?`<p class="fine">Demo mode: no real money moves. Connect your payment gateway in <code>payGateway()</code>.</p>`:""}
+ <h4 class="sub">Top-up history</h4>
+ ${tx.length?tx.map(t=>`<div class="li"><div><b>${esc(t.method)}</b> <span class="fine">${esc(t.detail)}</span><br><span class="fine">${fdt(t.ts)}${t.ref?" · Ref "+esc(t.ref):""}${t.code?" · Code <b>"+esc(t.code)+"</b>":""}</span>${t.status==="Pending"&&CONFIG.DEMO_PAYMENTS?`<br><button class="btn btn-outline" style="padding:.25rem .7rem;font-size:.8rem;margin-top:.3rem" onclick="confirmCash('${t.id}')">Demo: mark cash received</button>`:""}</div><div style="text-align:right"><b>+${inr(t.amt)}</b><br><span class="badge ${t.status==="Success"?"ok":"warn"}">${t.status}</span></div></div>`).join(""):`<p>No top-ups yet.</p>`}
+ ${supportBtn}`}
+async function addMoney(){const w=ui.w,L=CONFIG.LIMITS,e=$("#wErr"),amt=Math.round(+$("#wAmt").value);w.amt=amt;let detail="";
+ if(!(amt>=L.min&&amt<=L.max))return e.textContent=`Enter an amount between ${inr(L.min)} and ${inr(L.max)}.`;
+ if(w.m==="upi"){const v=$("#wUpi").value.trim();if(!/^[\w.\-]+@[a-zA-Z]{2,}$/.test(v))return e.textContent="Enter a valid UPI ID (e.g. name@bank).";detail=v}
+ else if(w.m==="card"){const n=$("#wCn").value.replace(/\s/g,""),m=/^(\d{2})\s*\/\s*(\d{2})$/.exec($("#wCe").value.trim());
+  if($("#wCh").value.trim().length<2)return e.textContent="Enter the name on the card.";
+  if(!luhn(n))return e.textContent="Enter a valid card number.";
+  if(!m||+m[1]<1||+m[1]>12||new Date(2000+ +m[2],+m[1],1)<=new Date())return e.textContent="Enter a valid, unexpired expiry date (MM/YY).";
+  if(!/^\d{3,4}$/.test($("#wCv").value.trim()))return e.textContent="Enter a valid CVV.";detail="Card •••• "+n.slice(-4)}
+ else if(w.m==="nb")detail=$("#wBank").value;
+ else{if(amt>L.cash)return e.textContent=`Cash top-ups are limited to ${inr(L.cash)}.`;detail="Pay cash at a collection point"}
+ e.textContent="";const b=$("#wGo");b.disabled=true;b.textContent="Processing…";
+ const names={upi:"UPI",card:"Card",nb:"Net banking",cash:"Cash"};
+ if(w.m==="cash"){const d=D(),code=String(Math.floor(100000+Math.random()*900000));d.wallet.tx.unshift({id:uid(),ts:Date.now(),amt,method:"Cash",detail,status:"Pending",code});saveD(d);rp();return toast("Cash code "+code+" generated. Show it when paying cash.",9000)}
+ const r=await payGateway({method:w.m,amount:amt});
+ if(!r.ok){rp();return toast("Payment failed. Please try again.")}
+ const d=D();d.wallet.bal+=amt;d.wallet.tx.unshift({id:uid(),ts:Date.now(),amt,method:names[w.m],detail,status:"Success",ref:r.ref});saveD(d);rp();toast(inr(amt)+" added to your Vimaan Wallet")}
+function confirmCash(id){const d=D(),t=d.wallet.tx.find(x=>x.id===id);if(t&&t.status==="Pending"){t.status="Success";d.wallet.bal+=t.amt;saveD(d);rp();toast(inr(t.amt)+" added to your Vimaan Wallet")}}
+
+/* ---------- EARNINGS (rider) ---------- */
+const COMM=.08,net=t=>t.fare*(1-COMM)+(t.inc||0);
+function seedTrips(mob){let s=(+mob%2147483646)+1;const r=()=>(s=s*48271%2147483647)/2147483647,N=Object.keys(PLACES),T=[],now=Date.now();
+ for(let day=13;day>=0;day--){const n=5+Math.floor(r()*8);for(let i=0;i<n;i++){const a=N[Math.floor(r()*N.length)];let b=N[Math.floor(r()*N.length)];if(a===b)b=N[(N.indexOf(a)+1)%N.length];
+  const km=dist(a,b),k=Math.floor(r()*RIDES.length);T.push({id:uid(),ts:now-day*864e5-Math.floor(r()*720)*6e4,from:a,to:b,km:+km.toFixed(1),type:RIDES[k].n,fare:Math.round(fare(k,km)),inc:r()<.15?20:0})}}
+ return T}
+function trips(d){if(d.trips==null){d.trips=CONFIG.DEMO_DATA?seedTrips(session().mobile):[];saveD(d)}return d.trips}
+function bal(d){const total=trips(d).reduce((s,x)=>s+net(x),0),paid=d.payouts.filter(x=>x.status!=="Failed").reduce((s,x)=>s+x.amt,0);return{total,paid,avail:Math.max(0,Math.floor((total-paid)*100)/100)}}
+function setE(){ui.e.from=$("#eFrom").value;ui.e.to=$("#eTo").value;rp()}
+function calcHtml(){const c=ui.c,g=c.r*c.f*c.d,cm=g*COMM,b=c.b*c.d,n=g-cm+b;
+ return `<div class="li"><span>Gross fares (${c.r} rides × ${inr(c.f)} × ${c.d} days)</span><b>${money(g)}</b></div><div class="li"><span>Vimaan commission (${COMM*100}%)</span><b>− ${money(cm)}</b></div><div class="li"><span>Bonus / incentives</span><b>+ ${money(b)}</b></div><div class="li"><span><b>Estimated take-home</b></span><b style="color:var(--p);font-size:1.15rem">${money(n)}</b></div><p class="fine">≈ ${money(c.d?n/c.d:0)} per working day</p>`}
+function calcE(){ui.c={r:+$("#cR").value||0,f:+$("#cF").value||0,d:+$("#cD").value||0,b:+$("#cB").value||0};$("#cOut").innerHTML=calcHtml()}
+function pEarn(){const d=D(),T=trips(d).slice().sort((a,b)=>b.ts-a.ts),B=bal(d),e=ui.e,f=e.from?new Date(e.from+"T00:00:00").getTime():0,t=e.to?new Date(e.to+"T23:59:59").getTime():Infinity;
+ const F=T.filter(x=>x.ts>=f&&x.ts<=t),gross=F.reduce((s,x)=>s+x.fare,0),inc=F.reduce((s,x)=>s+(x.inc||0),0),tn=F.reduce((s,x)=>s+net(x),0),td=new Date().toDateString(),today=T.filter(x=>new Date(x.ts).toDateString()===td).reduce((s,x)=>s+net(x),0);
+ return `<div class="sum"><div><b>${money(B.total)}</b><span>Total earnings (all time)</span></div><div><b>${money(B.avail)}</b><span>Available to withdraw</span></div><div><b>${money(B.paid)}</b><span>Paid out</span></div><div><b>${money(today)}</b><span>Today</span></div></div>
+ <h4 class="sub">Calculate earnings for a period</h4>
+ <div class="row2"><div><label class="lb">From</label><input class="in" type="date" id="eFrom" value="${e.from}" onchange="setE()"></div><div><label class="lb">To</label><input class="in" type="date" id="eTo" value="${e.to}" onchange="setE()"></div></div>
+ <div class="sum"><div><b>${F.length}</b><span>Trips</span></div><div><b>${money(gross)}</b><span>Fares collected</span></div><div><b>− ${money(gross*COMM)}</b><span>Commission (${COMM*100}%)</span></div><div><b>+ ${money(inc)}</b><span>Incentives</span></div><div><b style="color:var(--p)">${money(tn)}</b><span>Net earnings</span></div></div>
+ <div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Trip</th><th>Fare</th><th>Net</th></tr></thead><tbody>${F.length?F.map(x=>`<tr><td>${fdt(x.ts)}</td><td>${esc(x.from)} → ${esc(x.to)}<br><span class="fine">${esc(x.type)} · ${x.km} km</span></td><td>${money(x.fare)}</td><td><b>${money(net(x))}</b></td></tr>`).join(""):`<tr><td colspan="4">No trips in this period.</td></tr>`}</tbody></table></div>
+ <h4 class="sub">Earnings calculator</h4><p class="fine" style="margin-bottom:.6rem">Estimate what you could earn.</p>
+ <div class="row2"><div><label class="lb">Rides per day</label><input class="in" id="cR" type="number" min="0" value="${ui.c.r}" oninput="calcE()"></div><div><label class="lb">Average fare (₹)</label><input class="in" id="cF" type="number" min="0" value="${ui.c.f}" oninput="calcE()"></div><div><label class="lb">Working days</label><input class="in" id="cD" type="number" min="0" max="31" value="${ui.c.d}" oninput="calcE()"></div><div><label class="lb">Bonus per day (₹)</label><input class="in" id="cB" type="number" min="0" value="${ui.c.b}" oninput="calcE()"></div></div>
+ <div id="cOut">${calcHtml()}</div>
+ ${CONFIG.DEMO_DATA?`<p class="fine">Sample trip data shown for demo. Replace <code>trips()</code> with your backend.</p>`:`<p class="fine">Trips sync from the Vimaan Rider app.</p>`}${supportBtn}`}
+
+/* ---------- PAYOUTS (rider) ---------- */
+/* Replace with your payout provider (RazorpayX, Cashfree Payouts …) */
+async function payoutGateway(o){await new Promise(r=>setTimeout(r,800));return{ok:true}}
+function setPm(m){ui.p.m=m;rp()}
+function pPay(){const d=D();d.payouts.forEach(p=>{if(p.status==="Processing"&&CONFIG.DEMO_PAYMENTS&&Date.now()-p.ts>8000)p.status="Paid"});saveD(d);const B=bal(d),m=ui.p.m;
+ return `<div class="sum"><div><b>${money(B.avail)}</b><span>Available to withdraw</span></div><div><b>${money(B.paid)}</b><span>Already paid out</span></div><div><b>${money(B.total)}</b><span>Total earned</span></div></div>
+ <h4 class="sub">Withdraw earnings</h4>
+ <label class="lb">Amount (minimum ${inr(CONFIG.LIMITS.payout)})</label><div class="phone"><input class="in" id="pAmt" type="number" min="0" step="0.01" placeholder="Amount in ₹"><button class="btn btn-outline" style="margin-bottom:.7rem" onclick="$('#pAmt').value=${B.avail}">All</button></div>
+ ${tabsHtml([["upi","UPI"],["bank","Bank account"]],m,"setPm")}
+ ${m==="upi"?`<label class="lb">UPI ID</label><input class="in" id="pUpi" placeholder="name@bank" autocomplete="off">`:`<label class="lb">Account holder name</label><input class="in" id="pHn"><label class="lb">Account number</label><input class="in" id="pAc" inputmode="numeric" maxlength="18"><label class="lb">IFSC code</label><input class="in" id="pIf" maxlength="11" placeholder="e.g. HDFC0001234" style="text-transform:uppercase">`}
+ <div class="err" id="pErr"></div><button class="btn btn-primary btn-block btn-lg" id="pGo" onclick="doPayout()">Withdraw to ${m==="upi"?"UPI":"bank"}</button>
+ ${CONFIG.DEMO_PAYMENTS?`<p class="fine">Demo mode: no real transfer happens. Connect your payout provider in <code>payoutGateway()</code>.</p>`:""}
+ <h4 class="sub">Payout history</h4>
+ ${d.payouts.length?d.payouts.map(p=>`<div class="li"><div><b>${esc(p.method)}</b><br><span class="fine">${esc(p.dest)} · ${fdt(p.ts)}</span></div><div style="text-align:right"><b>${money(p.amt)}</b><br><span class="badge ${p.status==="Paid"?"ok":"warn"}">${p.status}</span></div></div>`).join(""):`<p>No payouts yet.</p>`}
+ <p class="fine">You can also withdraw from the Vimaan Rider app — both show the same balance.</p>${supportBtn}`}
+async function doPayout(){const e=$("#pErr"),L=CONFIG.LIMITS,B=bal(D()),amt=Math.round(+$("#pAmt").value*100)/100,m=ui.p.m;let dest;
+ if(!(amt>=L.payout))return e.textContent=`Minimum payout is ${inr(L.payout)}.`;
+ if(amt>B.avail)return e.textContent=`That's more than your available earnings (${money(B.avail)}).`;
+ if(m==="upi"){const v=$("#pUpi").value.trim();if(!/^[\w.\-]+@[a-zA-Z]{2,}$/.test(v))return e.textContent="Enter a valid UPI ID (e.g. name@bank).";dest=v}
+ else{const n=$("#pHn").value.trim(),ac=$("#pAc").value.replace(/\s/g,""),ifc=$("#pIf").value.trim().toUpperCase();
+  if(!/^[A-Za-z .]{3,}$/.test(n))return e.textContent="Enter the account holder's name.";
+  if(!/^\d{9,18}$/.test(ac))return e.textContent="Enter a valid account number (9–18 digits).";
+  if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifc))return e.textContent="Enter a valid IFSC code.";dest=`${n} · A/c ••••${ac.slice(-4)} · ${ifc}`}
+ e.textContent="";const b=$("#pGo");b.disabled=true;b.textContent="Processing…";
+ const r=await payoutGateway({amount:amt,method:m,dest});if(!r.ok){rp();return toast("Payout failed. Please try again.")}
+ const d=D();d.payouts.unshift({id:uid(),ts:Date.now(),amt,method:m==="upi"?"UPI":"Bank transfer",dest,status:"Processing"});saveD(d);rp();toast(money(amt)+" payout started")}
+
+/* ---------- DOCUMENTS (rider) ---------- */
+const DOCS=[{k:"dl",n:"Driving licence",i:"🪪",num:"Licence number",re:/^[A-Z]{2}\d{13}$/,hint:"e.g. DL0420110149646",ex:1},
+{k:"rc",n:"Vehicle RC",i:"📘",num:"Registration number",re:/^[A-Z]{2}\d{1,2}[A-Z]{1,3}\d{4}$/,hint:"e.g. DL1CAB1234",ex:1},
+{k:"ins",n:"Vehicle insurance",i:"🛡️",num:"Policy number",re:/^[A-Z0-9]{6,25}$/,hint:"6–25 letters/digits",ex:1},
+{k:"aad",n:"Aadhaar card",i:"🆔",num:"Aadhaar number",re:/^[2-9]\d{11}$/,hint:"12 digits"},
+{k:"pan",n:"PAN card",i:"💳",num:"PAN",re:/^[A-Z]{5}\d{4}[A-Z]$/,hint:"e.g. ABCDE1234F"},
+{k:"pic",n:"Profile photo",i:"🤳",img:1}];
+function docStatus(r){if(!r)return["Not uploaded","bad"];const today=new Date(new Date().toDateString());
+ if(r.status==="Verified"&&r.exp&&new Date(r.exp)<today)return["Expired — update","bad"];
+ return r.status==="Verified"?["Verified","ok"]:["Under review","warn"]}
+function pDocs(){const d=D();DOCS.forEach(x=>{const r=d.docs[x.k];if(r&&r.status==="Under review"&&CONFIG.DEMO_DATA&&Date.now()-r.ts>6000)r.status="Verified"});saveD(d);
+ if(ui.doc)return docForm(DOCS.find(x=>x.k===ui.doc));
+ const v=DOCS.filter(x=>docStatus(d.docs[x.k])[0]==="Verified").length;
+ return `<div class="sum"><div><b>${v} / ${DOCS.length}</b><span>Documents verified</span></div></div><div class="bar"><i style="width:${v/DOCS.length*100}%"></i></div>
+ ${DOCS.map(x=>{const r=d.docs[x.k],[st,cl]=docStatus(r),soon=r&&r.exp&&(new Date(r.exp)-Date.now())/864e5<30&&st==="Verified";
+ return `<div class="li"><div><b>${x.i} ${x.n}</b> <span class="badge ${cl}">${st}</span>${soon?` <span class="badge warn">Expires soon</span>`:""}<br><span class="fine">${r?`${r.last4?"••••"+esc(r.last4)+" · ":""}${r.exp?"Expires "+fdd(r.exp)+" · ":""}${esc(r.file.name)} · Submitted ${fdd(r.ts)}`:"Upload to get verified"}</span></div><button class="btn ${r?"btn-outline":"btn-primary"}" style="padding:.45rem .9rem" onclick="ui.doc='${x.k}';rp()">${r?"Update":"Upload"}</button></div>`}).join("")}
+ ${CONFIG.DEMO_DATA?`<p class="fine">Demo mode: documents are auto-verified a few seconds after submission. Files stay in your browser; connect your upload + verification service in <code>submitDoc()</code>.</p>`:""}
+ <p class="fine">Documents can also be updated from the Vimaan Rider app — status is the same everywhere.</p>${supportBtn}`}
+function docForm(x){return `<button class="btn btn-ghost" onclick="ui.doc=null;rp()">← Back</button><h3 style="margin:.6rem 0 1rem">${x.i} ${x.n}</h3>
+ ${x.num?`<label class="lb">${x.num}</label><input class="in" id="dNum" placeholder="${x.hint}" autocomplete="off" style="text-transform:uppercase">`:""}
+ ${x.ex?`<label class="lb">Expiry date</label><input class="in" id="dExp" type="date">`:""}
+ <label class="lb">Upload ${x.img?"photo (JPG / PNG / WebP)":"scan or photo (JPG / PNG / PDF)"} — max 5 MB</label><input class="in" id="dFile" type="file" accept="${x.img?"image/*":"image/*,application/pdf"}">
+ <div class="err" id="dErr"></div><button class="btn btn-primary btn-block btn-lg" onclick="submitDoc('${x.k}')">Submit for verification</button>`}
+function submitDoc(k){const x=DOCS.find(a=>a.k===k),e=$("#dErr");let num="",exp="";
+ if(x.num){num=$("#dNum").value.replace(/[\s-]/g,"").toUpperCase();if(!x.re.test(num))return e.textContent="Enter a valid "+x.num.toLowerCase()+" ("+x.hint+")."}
+ if(x.ex){exp=$("#dExp").value;if(!exp)return e.textContent="Select the expiry date.";if(new Date(exp)<new Date(new Date().toDateString()))return e.textContent="This document has expired — upload a valid one."}
+ const f=$("#dFile").files[0];if(!f)return e.textContent="Choose a file to upload.";
+ if(!(x.img?/^image\//:/^(image\/|application\/pdf)/).test(f.type))return e.textContent="Unsupported file type.";
+ if(f.size>5*1024*1024)return e.textContent="File is larger than 5 MB.";
+ const d=D();d.docs[k]={last4:num.slice(-4),exp,file:{name:f.name,size:f.size},status:"Under review",ts:Date.now()};saveD(d);ui.doc=null;rp();toast(x.n+" submitted for verification")}
+const P={logins:pLogin,wallet:pWallet,earn:pEarn,pay:pPay,docs:pDocs};
+/* ================= support chat ================= */
+const KB=[[/earning|income|how much (did|have) i/,"Open Earnings from your dashboard to see all your trips, filter by date and use the calculator. Commission is 8%; you keep 92% of every fare."],[/payout|withdraw|cash.?out|bank transfer/,"Open Payouts to withdraw your available earnings to UPI or a bank account. It works on the website and in the Rider app with the same balance."],[/document|licen[cs]e|\brc\b|aadhaar|pan card|verif/,"Open Documents to upload or update your licence, RC, insurance, Aadhaar, PAN and photo. Status shows Under review, Verified or Expired."],[/top.?up|add money|wallet/,"Open Vimaan Wallet to add money by UPI, debit/credit card, net banking or cash. Cash top-ups give you a code to show when you pay."],[/login|sign.?in|otp|history|account (hack|safe)/,"Open Login history to see every sign-in with device, browser, time and session details. If something looks unfamiliar, tell me here and our team will help secure your account."],[/late|delay|wait/,"Sorry about that! If pickup goes 5+ min past your ETA, ₹50 credit is added to your wallet automatically."],[/refund/,"Refunds go back to your original payment method or Vimaan Wallet within 3–5 working days."],[/payment|deduct|money/,"If a payment failed but money was deducted, it's auto-reversed in 3–5 working days."],[/lost|item/,"Contact the rider via the trip page in the app; our team will help recover lost items."],[/fare|overcharg/,"Fares are fixed upfront with no surge. Share your ride ID and we'll review any difference."],[/rider|register|drive/,"To become a rider, tap “Become a rider” on this page and sign up with your mobile number."]];
+function chat(o){$("#chat").classList.toggle("open",o?true:undefined)}
+$("#cf").onsubmit=e=>{e.preventDefault();const t=$("#ci").value.trim();if(!t)return;const b=$("#cb");b.insertAdjacentHTML("beforeend",`<div class="m u"></div>`);b.lastChild.textContent=t;$("#ci").value="";
+ const a=(KB.find(k=>k[0].test(t.toLowerCase()))||[0,"I can help with rides, payments, refunds, delays and safety. Could you share more details?"])[1];
+ setTimeout(()=>{b.insertAdjacentHTML("beforeend",`<div class="m b">${a}</div>`);b.scrollTop=b.scrollHeight},400)};
+navUI();
+</script></body></html>
